@@ -2,50 +2,31 @@ name: CSU Library Leave
 
 on:
   workflow_dispatch:
-
   schedule:
     - cron: '00 13 * * *'
 
 permissions:
-  actions: write
-  checks: write
   contents: write
-  deployments: write
-  issues: write
-  packages: write
-  pull-requests: write
-  repository-projects: write
-  security-events: write
-  statuses: write
-  
+
 jobs:
   leave:
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v2
-
-    - name: Install Python
-      run: |
-        sudo apt update && \
-        sudo apt install python3
-      
-    - name: requirements
-      run: |
-        pip3 install -r requirements.txt
-        
-    - name: Leave
-      run: |
-        user='${{ secrets.USER }}'
-        pwd='${{ secrets.PWD }}'
-        python3 helper.py --action 'leave' --userid $user --password $pwd
-    - name: Commit
-      run: |
-        git config --global user.email 1529835657@qq.com
-        git config --global user.name 1529835657
-        git add .
-        git commit -m "Update library.log" -a
-    - name: Push changes
-      uses: ad-m/github-push-action@master
-      with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Leave
+        env:
+          USER: ${{ secrets.USER }}
+          PWD: ${{ secrets.PWD }}
+        run: python helper.py --action leave --userid "$USER" --password "$PWD"
+      - name: Commit and push log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add library.log
+          git commit -m "Update library.log" || echo "nothing to commit"
+          git push
