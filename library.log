@@ -309,3 +309,4 @@
 2026-12-18 00:53:26,090	ERROR	'NoneType' object is not subscriptable
 2026-12-18 02:38:43,433	ERROR	Expecting value: line 1 column 1 (char 0)
 2026-12-18 17:56:16,225	ERROR	Expecting value: line 1 column 1 (char 0)
+2026-12-19 00:48:01,679	ERROR	'NoneType' object is not subscriptable
